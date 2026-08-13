@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="SmartHire – AI-Powered Job Recruitment and Career Management Platform. Discover opportunities that match your skills and career goals." />
+  <meta name="keywords" content="jobs, recruitment, career, AI job matching, resume builder, job portal" />
+  <meta name="author" content="SmartHire" />
+  <title>SmartHire – AI-Powered Job Recruitment & Career Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ========== BACK TO TOP BUTTON ========== -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+  </button>
+
+  <!-- ========== NAVIGATION ========== -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#home" class="nav-logo" aria-label="SmartHire Home">
+        <div class="logo-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+        </div>
+        <span>Smart<span class="logo-highlight">Hire</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" role="navigation" aria-label="Main navigation">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#jobs" class="nav-link">Find Jobs</a>
+        <a href="#categories" class="nav-link">Companies</a>
+        <a href="#career-tips" class="nav-link">Career Tips</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn-login" id="loginBtn" onclick="openLoginModal()">Login</button>
+        <button class="btn-post-job" onclick="openPostJobModal()">Post a Job</button>
+      </div>
+
+      <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ========== MOBILE MENU OVERLAY ========== -->
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+
+  <!-- ========== HERO SECTION ========== -->
+  <section class="hero" id="home">
+    <div class="hero-bg-shapes">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+      <div class="shape shape-3"></div>
+    </div>
+    <div class="container hero-container">
+      <div class="hero-content reveal">
+        <div class="hero-badge">
+          <span class="badge-dot"></span>
+          AI-Powered Recruitment Platform
+        </div>
+        <h1 class="hero-title">
+          Find the Right Job.<br />
+          <span class="gradient-text">Build Your Future.</span>
+        </h1>
+        <p class="hero-subtitle">
+          Discover opportunities that match your skills, experience, and career goals with SmartHire's intelligent job matching engine.
+        </p>
+        <div class="hero-actions">
+          <button class="btn-primary btn-lg" onclick="scrollToSection('jobs')">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            Find Jobs
+          </button>
+          <button class="btn-secondary btn-lg" onclick="openSignupModal()">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            Create Your Profile
+          </button>
+        </div>
+
+        <!-- Search Box -->
+        <div class="search-box" id="heroSearch">
+          <div class="search-input-group">
+            <div class="search-field">
+              <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              <input type="text" id="searchKeyword" placeholder="Job title, keyword, or company..." aria-label="Search by job title or keyword" />
+            </div>
+            <div class="search-divider"></div>
+            <div class="search-field">
+              <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              <input type="text" id="searchLocation" placeholder="City, state, or remote..." aria-label="Search by location" />
+            </div>
+            <div class="search-divider"></div>
+            <div class="search-field">
+              <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+              <select id="searchCategory" aria-label="Select job category">
+                <option value="">All Categories</option>
+                <option value="Software Development">Software Development</option>
+                <option value="Data Science">Data Science</option>
+                <option value="UI/UX Design">UI/UX Design</option>
+                <option value="Marketing">Marketing</option>
+                <option value="Finance">Finance</option>
+                <option value="Human Resources">Human Resources</option>
+                <option value="Sales">Sales</option>
+                <option value="Customer Support">Customer Support</option>
+              </select>
+            </div>
+            <button class="btn-search" onclick="performSearch()" id="searchBtn">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              Search Jobs
+            </button>
+          </div>
+          <div class="search-tags">
+            <span class="search-tag-label">Popular:</span>
+            <button class="search-tag" onclick="quickSearch('Frontend Developer')">Frontend Developer</button>
+            <button class="search-tag" onclick="quickSearch('Data Scientist')">Data Scientist</button>
+            <button class="search-tag" onclick="quickSearch('UI/UX Designer')">UI/UX Designer</button>
+            <button class="search-tag" onclick="quickSearch('Python Developer')">Python Developer</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Visual -->
+      <div class="hero-visual reveal-right">
+        <div class="hero-card-stack">
+          <div class="floating-card card-main">
+            <div class="card-header-mini">
+              <div class="company-badge">
+                <div class="company-logo-mini tc">TC</div>
+                <div>
+                  <div class="job-title-mini">Senior Developer</div>
+                  <div class="company-name-mini">TechNova Solutions</div>
+                </div>
+              </div>
+              <div class="match-badge">
+                <span>92%</span>
+                <small>Match</small>
+              </div>
+            </div>
+            <div class="card-tags-mini">
+              <span class="tag-mini">React</span>
+              <span class="tag-mini">Node.js</span>
+              <span class="tag-mini">Remote</span>
+            </div>
+            <div class="card-salary-mini">$95,000 – $130,000 / year</div>
+          </div>
+
+          <div class="floating-card card-secondary">
+            <div class="fc-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+            </div>
+            <div>
+              <div class="fc-label">Applications Today</div>
+              <div class="fc-value">+2,847</div>
+            </div>
+          </div>
+
+          <div class="floating-card card-tertiary">
+            <div class="fc-icon green">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+            </div>
+            <div>
+              <div class="fc-label">Hired This Month</div>
+              <div class="fc-value">1,249</div>
+            </div>
+          </div>
+
+          <div class="floating-card card-skill">
+            <div class="skill-match-mini">
+              <span>🎯 AI Match Score</span>
+              <div class="skill-bar-container">
+                <div class="skill-bar-fill" style="width:88%"></div>
+              </div>
+              <span class="skill-pct">88%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== STATISTICS ========== -->
+  <section class="stats-section" id="stats">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-card reveal">
+          <div class="stat-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+          </div>
+          <div class="stat-number" data-target="10000" data-suffix="+">0</div>
+          <div class="stat-label">Active Jobs</div>
+        </div>
+        <div class="stat-card reveal">
+          <div class="stat-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+          </div>
+          <div class="stat-number" data-target="5000" data-suffix="+">0</div>
+          <div class="stat-label">Top Companies</div>
+        </div>
+        <div class="stat-card reveal">
+          <div class="stat-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+          </div>
+          <div class="stat-number" data-target="25000" data-suffix="+">0</div>
+          <div class="stat-label">Job Seekers</div>
+        </div>
+        <div class="stat-card reveal">
+          <div class="stat-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+          </div>
+          <div class="stat-number" data-target="95" data-suffix="%">0</div>
+          <div class="stat-label">Successful Matches</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CATEGORIES ========== -->
+  <section class="categories-section" id="categories">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-badge">Browse by Field</span>
+        <h2 class="section-title">Explore Popular Career Opportunities</h2>
+        <p class="section-subtitle">Find the perfect role in your field of expertise from thousands of opportunities.</p>
+      </div>
+      <div class="categories-grid" id="categoriesGrid">
+        <div class="category-card reveal" onclick="filterByCategory('Software Development')">
+          <div class="cat-icon-wrap" style="--cat-color: #6366f1;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+          </div>
+          <h3 class="cat-name">Software Development</h3>
+          <p class="cat-count">2,847 Jobs</p>
+          <span class="cat-arrow">→</span>
+        </div>
+        <div class="category-card reveal" onclick="filterByCategory('Data Science')">
+          <div class="cat-icon-wrap" style="--cat-color: #8b5cf6;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+          </div>
+          <h3 class="cat-name">Data Science</h3>
+          <p class="cat-count">1,293 Jobs</p>
+          <span class="cat-arrow">→</span>
+        </div>
+        <div class="category-card reveal" onclick="filterByCategory('UI/UX Design')">
+          <div class="cat-icon-wrap" style="--cat-color: #ec4899;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M8.56 2.75c4.37 6.03 6.02 9.42 8.03 17.72m2.54-15.38c-3.72 4.35-8.94 5.66-16.88 5.85m19.5 1.9c-3.5-.93-6.63-.82-8.94 0-2.58.92-5.01 2.86-7.44 6.32"></path></svg>
+          </div>
+          <h3 class="cat-name">UI/UX Design</h3>
+          <p class="cat-count">864 Jobs</p>
+          <span class="cat-arrow">→</span>
+        </div>
+        <div class="category-card reveal" onclick="filterByCategory('Marketing')">
+          <div class="cat-icon-wrap" style="--cat-color: #f59e0b;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+          </div>
+          <h3 class="cat-name">Marketing</h3>
+          <p class="cat-count">1,156 Jobs</p>
+          <span class="cat-arrow">→</span>
+        </div>
+        <div class="category-card reveal" onclick="filterByCategory('Finance')">
+          <div class="cat-icon-wrap" style="--cat-color: #10b981;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+          </div>
+          <h3 class="cat-name">Finance</h3>
+          <p class="cat-count">742 Jobs</p>
+          <span class="cat-arrow">→</span>
+        </div>
+        <div class="category-card reveal" onclick="filterByCategory('Human Resources')">
+          <div class="cat-icon-wrap" style="--cat-color: #3b82f6;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+          </div>
+          <h3 class="cat-name">Human Resources</h3>
+          <p class="cat-count">519 Jobs</p>
+          <span class="cat-arrow">→</span>
+        </div>
+        <div class="category-card reveal" onclick="filterByCategory('Sales')">
+          <div class="cat-icon-wrap" style="--cat-color: #ef4444;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
+          </div>
+          <h3 class="cat-name">Sales</h3>
+          <p class="cat-count">1,038 Jobs</p>
+          <span class="cat-arrow">→</span>
+        </div>
+        <div class="category-card reveal" onclick="filterByCategory('Customer Support')">
+          <div class="cat-icon-wrap" style="--cat-color: #06b6d4;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+          </div>
+          <h3 class="cat-name">Customer Support</h3>
+          <p class="cat-count">623 Jobs</p>
+          <span class="cat-arrow">→</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FEATURED JOBS ========== -->
+  <section class="jobs-section" id="jobs">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-badge">Top Openings</span>
+        <h2 class="section-title">Featured Job Opportunities</h2>
+        <p class="section-subtitle">Hand-picked opportunities from leading companies matching your profile.</p>
+      </div>
+
+      <!-- Job Filters -->
+      <div class="job-filters reveal" id="jobFilters">
+        <div class="filter-row">
+          <select class="filter-select" id="filterType" onchange="applyFilters()">
+            <option value="">All Types</option>
+            <option value="Full-Time">Full-Time</option>
+            <option value="Part-Time">Part-Time</option>
+            <option value="Contract">Contract</option>
+            <option value="Internship">Internship</option>
+            <option value="Remote">Remote</option>
+          </select>
+          <select class="filter-select" id="filterExperience" onchange="applyFilters()">
+            <option value="">All Levels</option>
+            <option value="Entry Level">Entry Level</option>
+            <option value="Mid Level">Mid Level</option>
+            <option value="Senior Level">Senior Level</option>
+            <option value="Lead">Lead / Manager</option>
+          </select>
+          <select class="filter-select" id="filterLocation" onchange="applyFilters()">
+            <option value="">All Locations</option>
+            <option value="Remote">Remote</option>
+            <option value="New York">New York</option>
+            <option value="San Francisco">San Francisco</option>
+            <option value="Austin">Austin</option>
+            <option value="London">London</option>
+          </select>
+          <select class="filter-select" id="filterCategory" onchange="applyFilters()">
+            <option value="">All Categories</option>
+            <option value="Software Development">Software Development</option>
+            <option value="Data Science">Data Science</option>
+            <option value="UI/UX Design">UI/UX Design</option>
+            <option value="Marketing">Marketing</option>
+          </select>
+          <button class="btn-clear-filter" onclick="clearFilters()">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            Clear
+          </button>
+        </div>
+        <div class="filter-result-count" id="filterResultCount"></div>
+      </div>
+
+      <!-- Jobs Grid -->
+      <div class="jobs-grid" id="jobsGrid">
+        <!-- Jobs are rendered by JavaScript -->
+      </div>
+
+      <!-- No Results State -->
+      <div class="no-results" id="noResults" style="display:none;">
+        <div class="no-results-icon">🔍</div>
+        <h3>No Jobs Found</h3>
+        <p>Try adjusting your search keywords or filters to find more opportunities.</p>
+        <button class="btn-primary" onclick="clearFilters()">Clear Filters</button>
+      </div>
+
+      <div class="jobs-footer reveal">
+        <button class="btn-outline-primary btn-lg" onclick="showAllJobs()">
+          View All Jobs
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== WHY CHOOSE SMARTHIRE ========== -->
+  <section class="features-section" id="features">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-badge">Our Advantages</span>
+        <h2 class="section-title">Why Choose SmartHire?</h2>
+        <p class="section-subtitle">We combine artificial intelligence with human expertise to deliver the best hiring experience.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card reveal">
+          <div class="feature-icon" style="--feat-color: #6366f1;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+          </div>
+          <h3 class="feature-title">AI-Powered Job Matching</h3>
+          <p class="feature-desc">Our intelligent algorithm analyzes your skills, experience, and preferences to surface opportunities with the highest compatibility scores.</p>
+          <div class="feature-link">Learn more →</div>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon" style="--feat-color: #8b5cf6;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+          </div>
+          <h3 class="feature-title">Smart Resume Builder</h3>
+          <p class="feature-desc">Create a professional, ATS-optimized resume with our guided builder. Choose from beautiful templates that highlight your strengths.</p>
+          <div class="feature-link">Learn more →</div>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon" style="--feat-color: #10b981;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+          </div>
+          <h3 class="feature-title">Application Tracking</h3>
+          <p class="feature-desc">Monitor every application in real-time. Know exactly where you stand in the hiring pipeline from submission to offer.</p>
+          <div class="feature-link">Learn more →</div>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon" style="--feat-color: #f59e0b;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10"></path><path d="M12 20V4"></path><path d="M6 20v-6"></path></svg>
+          </div>
+          <h3 class="feature-title">Career Growth</h3>
+          <p class="feature-desc">Get personalized skill recommendations and career roadmaps based on your goals, helping you level up faster than ever.</p>
+          <div class="feature-link">Learn more →</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== HOW IT WORKS ========== -->
+  <section class="how-it-works" id="how-it-works">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-badge">Simple Process</span>
+        <h2 class="section-title">How SmartHire Works</h2>
+        <p class="section-subtitle">Get from profile to hired in four easy steps.</p>
+      </div>
+      <div class="steps-container">
+        <div class="step-card reveal">
+          <div class="step-number">01</div>
+          <div class="step-icon-wrap">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+          </div>
+          <h3 class="step-title">Create Your Profile</h3>
+          <p class="step-desc">Build your professional profile, upload your resume, and set your career preferences.</p>
+        </div>
+        <div class="step-connector"></div>
+        <div class="step-card reveal">
+          <div class="step-number">02</div>
+          <div class="step-icon-wrap">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          </div>
+          <h3 class="step-title">Discover Jobs</h3>
+          <p class="step-desc">Our AI surfaces the most relevant jobs matching your skills, experience, and location.</p>
+        </div>
+        <div class="step-connector"></div>
+        <div class="step-card reveal">
+          <div class="step-number">03</div>
+          <div class="step-icon-wrap">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+          </div>
+          <h3 class="step-title">Apply with Confidence</h3>
+          <p class="step-desc">Apply with one click, submit personalized cover letters, and track every application.</p>
+        </div>
+        <div class="step-connector"></div>
+        <div class="step-card reveal">
+          <div class="step-number">04</div>
+          <div class="step-icon-wrap">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+          </div>
+          <h3 class="step-title">Get Hired</h3>
+          <p class="step-desc">Interview with confidence, receive offers, and land your dream job with SmartHire.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== AI MATCHING ========== -->
+  <section class="ai-matching-section" id="ai-matching">
+    <div class="container">
+      <div class="ai-matching-grid">
+        <div class="ai-content reveal">
+          <span class="section-badge light">AI-Powered</span>
+          <h2 class="section-title light">Your Skills.<br>The Right Opportunity.</h2>
+          <p class="ai-desc">SmartHire's proprietary matching engine analyzes over 50 data points from your profile to surface jobs where you're most likely to succeed — and get hired.</p>
+          <ul class="ai-benefits">
+            <li>
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              Real-time skill-gap analysis
+            </li>
+            <li>
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              Compatibility scoring on every job
+            </li>
+            <li>
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              Personalized learning recommendations
+            </li>
+            <li>
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              Salary insights and market benchmarks
+            </li>
+          </ul>
+          <button class="btn-white btn-lg" onclick="scrollToSection('jobs')">
+            View Matching Jobs
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </button>
+        </div>
+
+        <div class="ai-visual reveal-right">
+          <div class="match-card-demo">
+            <div class="match-card-header">
+              <div class="match-company-info">
+                <div class="match-logo">TN</div>
+                <div>
+                  <div class="match-job-title">Frontend Developer</div>
+                  <div class="match-company-name">TechNova Solutions</div>
+                </div>
+              </div>
+              <div class="match-score-ring">
+                <svg width="80" height="80" viewBox="0 0 80 80">
+                  <circle cx="40" cy="40" r="32" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="6"/>
+                  <circle cx="40" cy="40" r="32" fill="none" stroke="#a78bfa" stroke-width="6"
+                    stroke-dasharray="201" stroke-dashoffset="24"
+                    stroke-linecap="round" transform="rotate(-90 40 40)"/>
+                </svg>
+                <div class="ring-text">
+                  <span class="ring-value">92%</span>
+                  <span class="ring-label">Match</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="match-skills-section">
+              <div class="match-skills-label">✅ Matching Skills</div>
+              <div class="match-skills-list">
+                <span class="skill-pill matched">HTML5</span>
+                <span class="skill-pill matched">CSS3</span>
+                <span class="skill-pill matched">JavaScript</span>
+                <span class="skill-pill matched">React</span>
+                <span class="skill-pill matched">Git</span>
+              </div>
+            </div>
+
+            <div class="match-skills-section">
+              <div class="match-skills-label missing">⚡ Skills to Improve</div>
+              <div class="match-skills-list">
+                <span class="skill-pill missing">TypeScript</span>
+                <span class="skill-pill missing">Next.js</span>
+              </div>
+            </div>
+
+            <div class="match-card-footer">
+              <div class="match-detail">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                Remote
+              </div>
+              <div class="match-detail">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                $85K – $115K
+              </div>
+              <div class="match-detail">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+                Full-Time
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CAREER TIPS ========== -->
+  <section class="career-tips-section" id="career-tips">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-badge">Resources</span>
+        <h2 class="section-title">Career Tips & Insights</h2>
+        <p class="section-subtitle">Expert advice to help you land your next role and accelerate your career growth.</p>
+      </div>
+      <div class="tips-grid">
+        <div class="tip-card reveal" onclick="openTipModal('resume')">
+          <div class="tip-image">
+            <img src="https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&q=80&w=800" alt="Resume writing tips" class="tip-real-img">
+          </div>
+          <div class="tip-content">
+            <div class="tip-tag">Resume</div>
+            <h3 class="tip-title">How to Build a Winning Resume</h3>
+            <p class="tip-desc">Learn the key elements that make a resume stand out to recruiters and pass ATS screening systems.</p>
+            <button class="tip-read-more">Read Article →</button>
+          </div>
+        </div>
+        <div class="tip-card reveal" onclick="openTipModal('skills')">
+          <div class="tip-image">
+            <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&q=80&w=800" alt="Skills development" class="tip-real-img">
+          </div>
+          <div class="tip-content">
+            <div class="tip-tag">Skills</div>
+            <h3 class="tip-title">Top Skills Employers Look For</h3>
+            <p class="tip-desc">Discover the most in-demand technical and soft skills that hiring managers prioritize in 2026.</p>
+            <button class="tip-read-more">Read Article →</button>
+          </div>
+        </div>
+        <div class="tip-card reveal" onclick="openTipModal('interview')">
+          <div class="tip-image">
+            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=800" alt="Job interview" class="tip-real-img">
+          </div>
+          <div class="tip-content">
+            <div class="tip-tag">Interview</div>
+            <h3 class="tip-title">How to Prepare for an Interview</h3>
+            <p class="tip-desc">Master common interview questions, body language, and follow-up strategies that get you the offer.</p>
+            <button class="tip-read-more">Read Article →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== TESTIMONIALS ========== -->
+  <section class="testimonials-section" id="testimonials">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-badge">Success Stories</span>
+        <h2 class="section-title">What Our Users Say</h2>
+        <p class="section-subtitle">Real professionals, real results.</p>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card reveal">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text">"SmartHire's AI matching found me a Senior Developer role I never would have discovered on my own. The 91% match score was accurate — I got the offer in 3 weeks!"</p>
+          <div class="testimonial-author">
+            <div class="author-avatar" style="background: linear-gradient(135deg, #6366f1, #8b5cf6);">AJ</div>
+            <div>
+              <div class="author-name">Alex Johnson</div>
+              <div class="author-role">Senior Developer @ TechNova</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card reveal">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text">"The resume builder is incredible. It helped me create a professional CV in under an hour. I got 3x more interview callbacks after switching to SmartHire's resume format."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar" style="background: linear-gradient(135deg, #ec4899, #8b5cf6);">PS</div>
+            <div>
+              <div class="author-name">Priya Sharma</div>
+              <div class="author-role">Data Scientist @ InsightWorks</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card reveal">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text">"As a recruiter, SmartHire's candidate ranking saved us 60% of screening time. The compatibility scores are spot-on — our first hire through SmartHire is still our best employee."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar" style="background: linear-gradient(135deg, #10b981, #06b6d4);">SM</div>
+            <div>
+              <div class="author-name">Sarah Mitchell</div>
+              <div class="author-role">HR Director @ CodeCraft</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CTA ========== -->
+  <section class="cta-section" id="cta">
+    <div class="container">
+      <div class="cta-box reveal">
+        <div class="cta-content">
+          <h2 class="cta-title">Ready to Take the Next Step<br>in Your Career?</h2>
+          <p class="cta-desc">Join over 25,000+ professionals who discovered their dream jobs through SmartHire's intelligent platform.</p>
+          <div class="cta-actions">
+            <button class="btn-white btn-lg" onclick="scrollToSection('jobs')">
+              Find Your Dream Job
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            </button>
+            <button class="btn-outline-white btn-lg" onclick="openSignupModal()">
+              Join SmartHire
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><line x1="20" y1="8" x2="20" y2="14"></line><line x1="23" y1="11" x2="17" y2="11"></line></svg>
+            </button>
+          </div>
+          <div class="cta-stats">
+            <div class="cta-stat"><strong>Free</strong> to sign up</div>
+            <div class="cta-divider"></div>
+            <div class="cta-stat"><strong>No</strong> credit card required</div>
+            <div class="cta-divider"></div>
+            <div class="cta-stat"><strong>Instant</strong> job matches</div>
+          </div>
+        </div>
+        <div class="cta-decoration">
+          <div class="cta-circle c1"></div>
+          <div class="cta-circle c2"></div>
+          <div class="cta-circle c3"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== ABOUT ========== -->
+  <section class="about-section" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-content reveal">
+          <span class="section-badge">About Us</span>
+          <h2 class="section-title">Redefining the Way<br>the World Hires</h2>
+          <p class="about-desc">SmartHire is a next-generation AI-powered job recruitment platform designed to connect talented professionals with organizations seeking the right skills. Our platform eliminates the guesswork from job hunting by using sophisticated algorithms to match candidates with roles where they'll truly thrive.</p>
+          <p class="about-desc">Founded in 2022, we've helped over 25,000 professionals land meaningful jobs and assisted 5,000+ companies build exceptional teams — all through the power of intelligent technology and human-centered design.</p>
+          <div class="about-highlights">
+            <div class="highlight-item">
+              <div class="highlight-icon">🏆</div>
+              <div>
+                <div class="highlight-title">Award-Winning Platform</div>
+                <div class="highlight-desc">Best HR Tech Startup 2025</div>
+              </div>
+            </div>
+            <div class="highlight-item">
+              <div class="highlight-icon">🌍</div>
+              <div>
+                <div class="highlight-title">Global Reach</div>
+                <div class="highlight-desc">Available in 40+ countries</div>
+              </div>
+            </div>
+            <div class="highlight-item">
+              <div class="highlight-icon">🤖</div>
+              <div>
+                <div class="highlight-title">AI-First Approach</div>
+                <div class="highlight-desc">Powered by advanced ML models</div>
+              </div>
+            </div>
+            <div class="highlight-item">
+              <div class="highlight-icon">🔒</div>
+              <div>
+                <div class="highlight-title">Privacy-First</div>
+                <div class="highlight-desc">Your data is always protected</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="about-visual reveal-right">
+          <div class="about-img-container">
+            <div class="about-card ab1">
+              <div class="ab-icon">🚀</div>
+              <div class="ab-text">
+                <strong>Fast Hiring</strong>
+                <span>Average 3 weeks to hire</span>
+              </div>
+            </div>
+            <div class="about-card ab2">
+              <div class="ab-icon">📊</div>
+              <div class="ab-text">
+                <strong>Data-Driven</strong>
+                <span>50+ matching data points</span>
+              </div>
+            </div>
+            <div class="about-card ab3">
+              <div class="ab-icon">💼</div>
+              <div class="ab-text">
+                <strong>Top Companies</strong>
+                <span>Fortune 500 partners</span>
+              </div>
+            </div>
+            <div class="about-central">
+              <div class="about-logo-big">
+                <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+              </div>
+              <div class="about-central-text">SmartHire</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CONTACT ========== -->
+  <section class="contact-section" id="contact">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info reveal">
+          <span class="section-badge">Get in Touch</span>
+          <h2 class="section-title">Let's Start a Conversation</h2>
+          <p class="contact-desc">Have questions about SmartHire? Want to partner with us or need support? Our team is here to help.</p>
+          <div class="contact-details">
+            <div class="contact-item">
+              <div class="contact-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+              </div>
+              <div>
+                <div class="contact-label">Email</div>
+                <div class="contact-value">hello@smarthire.io</div>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.42 2 2 0 0 1 3.58 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+              </div>
+              <div>
+                <div class="contact-label">Phone</div>
+                <div class="contact-value">+1 (800) SMARTHIRE</div>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              </div>
+              <div>
+                <div class="contact-label">Headquarters</div>
+                <div class="contact-value">San Francisco, CA 94105</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-form-wrap reveal">
+          <form class="contact-form" id="contactForm" onsubmit="handleContactSubmit(event)" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="contactName">Full Name <span class="required">*</span></label>
+                <input type="text" id="contactName" name="name" placeholder="Your full name" autocomplete="name" />
+                <span class="field-error" id="nameError"></span>
+              </div>
+              <div class="form-group">
+                <label for="contactEmail">Email Address <span class="required">*</span></label>
+                <input type="email" id="contactEmail" name="email" placeholder="your@email.com" autocomplete="email" />
+                <span class="field-error" id="emailError"></span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="contactSubject">Subject <span class="required">*</span></label>
+              <input type="text" id="contactSubject" name="subject" placeholder="How can we help?" />
+              <span class="field-error" id="subjectError"></span>
+            </div>
+            <div class="form-group">
+              <label for="contactMessage">Message <span class="required">*</span></label>
+              <textarea id="contactMessage" name="message" placeholder="Write your message here..." rows="5"></textarea>
+              <span class="field-error" id="messageError"></span>
+            </div>
+            <div id="formSuccess" class="form-success" style="display:none;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+              Thank you! Your message has been received. We'll get back to you within 24 hours.
+            </div>
+            <button type="submit" class="btn-primary btn-lg btn-full">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+              Send Message
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="#home" class="nav-logo footer-logo">
+              <div class="logo-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+              </div>
+              <span>Smart<span class="logo-highlight">Hire</span></span>
+            </a>
+            <p class="footer-desc">AI-Powered Job Recruitment and Career Management Platform connecting talented professionals with their dream opportunities.</p>
+            <div class="social-links">
+              <a href="#" class="social-link" aria-label="Twitter">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path></svg>
+              </a>
+              <a href="#" class="social-link" aria-label="LinkedIn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+              </a>
+              <a href="#" class="social-link" aria-label="GitHub">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+              </a>
+              <a href="#" class="social-link" aria-label="Facebook">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="footer-col">
+            <h4 class="footer-heading">Quick Links</h4>
+            <ul class="footer-links">
+              <li><a href="#home">Home</a></li>
+              <li><a href="#jobs">Find Jobs</a></li>
+              <li><a href="#categories">Companies</a></li>
+              <li><a href="#career-tips">Career Tips</a></li>
+              <li><a href="#about">About Us</a></li>
+              <li><a href="#contact">Contact</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4 class="footer-heading">Job Categories</h4>
+            <ul class="footer-links">
+              <li><a href="#" onclick="filterByCategory('Software Development')">Software Development</a></li>
+              <li><a href="#" onclick="filterByCategory('Data Science')">Data Science</a></li>
+              <li><a href="#" onclick="filterByCategory('UI/UX Design')">UI/UX Design</a></li>
+              <li><a href="#" onclick="filterByCategory('Marketing')">Marketing</a></li>
+              <li><a href="#" onclick="filterByCategory('Finance')">Finance</a></li>
+              <li><a href="#" onclick="filterByCategory('Human Resources')">Human Resources</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4 class="footer-heading">For Employers</h4>
+            <ul class="footer-links">
+              <li><a href="#" onclick="openPostJobModal()">Post a Job</a></li>
+              <li><a href="#">Pricing Plans</a></li>
+              <li><a href="#">Candidate Search</a></li>
+              <li><a href="#">ATS Integration</a></li>
+              <li><a href="#">Hiring Analytics</a></li>
+              <li><a href="#">Support Center</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p class="copyright">© 2026 SmartHire. All Rights Reserved. | Built for Web Application Development Project</p>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Cookie Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========== JOB DETAILS MODAL ========== -->
+  <div class="modal-overlay" id="jobModal" role="dialog" aria-modal="true" aria-labelledby="modalJobTitle">
+    <div class="modal-container" id="jobModalContent">
+      <button class="modal-close" id="closeJobModal" onclick="closeModal('jobModal')" aria-label="Close modal">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+      <div id="modalBody"><!-- Populated by JS --></div>
+    </div>
+  </div>
+
+  <!-- ========== LOGIN MODAL ========== -->
+  <div class="modal-overlay" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
+    <div class="modal-container modal-sm">
+      <button class="modal-close" onclick="closeModal('loginModal')" aria-label="Close">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+      <div class="auth-modal">
+        <div class="auth-logo">
+          <div class="logo-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
+          </div>
+          <span>Smart<span class="logo-highlight">Hire</span></span>
+        </div>
+        <h2 id="loginModalTitle" class="auth-title">Welcome Back</h2>
+        <p class="auth-subtitle">Sign in to your SmartHire account</p>
+        <form onsubmit="handleAuthSubmit(event, 'login')" novalidate>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" placeholder="your@email.com" class="auth-input" required />
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <div class="password-field">
+              <input type="password" placeholder="••••••••" class="auth-input" id="loginPassword" required />
+              <button type="button" class="toggle-pw" onclick="togglePassword('loginPassword')" aria-label="Toggle password visibility">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+              </button>
+            </div>
+          </div>
+          <div class="auth-forgot"><a href="#" onclick="showForgotPassword()">Forgot password?</a></div>
+          <button type="submit" class="btn-primary btn-full btn-lg">Sign In</button>
+        </form>
+        <div class="auth-divider"><span>or</span></div>
+        <p class="auth-switch">Don't have an account? <a href="#" onclick="openSignupModal()">Create one free →</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== SIGNUP MODAL ========== -->
+  <div class="modal-overlay" id="signupModal" role="dialog" aria-modal="true" aria-labelledby="signupModalTitle">
+    <div class="modal-container modal-sm">
+      <button class="modal-close" onclick="closeModal('signupModal')" aria-label="Close">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+      <div class="auth-modal">
+        <div class="auth-logo">
+          <div class="logo-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
+          </div>
+          <span>Smart<span class="logo-highlight">Hire</span></span>
+        </div>
+        <h2 id="signupModalTitle" class="auth-title">Create Your Account</h2>
+        <p class="auth-subtitle">Start your SmartHire journey today — it's free</p>
+        <div class="role-selector">
+          <button type="button" class="role-btn active" id="roleJobseeker" onclick="selectRole('jobseeker')">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            Job Seeker
+          </button>
+          <button type="button" class="role-btn" id="roleRecruiter" onclick="selectRole('recruiter')">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+            Recruiter
+          </button>
+        </div>
+        <form onsubmit="handleAuthSubmit(event, 'signup')" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label>First Name</label>
+              <input type="text" placeholder="John" class="auth-input" required />
+            </div>
+            <div class="form-group">
+              <label>Last Name</label>
+              <input type="text" placeholder="Doe" class="auth-input" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" placeholder="your@email.com" class="auth-input" required />
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <div class="password-field">
+              <input type="password" placeholder="Min. 8 characters" class="auth-input" id="signupPassword" required minlength="8" />
+              <button type="button" class="toggle-pw" onclick="togglePassword('signupPassword')" aria-label="Toggle password visibility">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+              </button>
+            </div>
+          </div>
+          <button type="submit" class="btn-primary btn-full btn-lg">Create Account</button>
+        </form>
+        <p class="auth-switch">Already have an account? <a href="#" onclick="openLoginModal()">Sign in →</a></p>
+        <p class="auth-terms">By signing up, you agree to our <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== POST JOB MODAL ========== -->
+  <div class="modal-overlay" id="postJobModal" role="dialog" aria-modal="true" aria-labelledby="postJobTitle">
+    <div class="modal-container modal-sm">
+      <button class="modal-close" onclick="closeModal('postJobModal')" aria-label="Close">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+      <div class="auth-modal">
+        <h2 id="postJobTitle" class="auth-title">Post a Job</h2>
+        <p class="auth-subtitle">Reach thousands of qualified candidates instantly.</p>
+        <div class="post-job-info">
+          <div class="pj-item">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+            Post unlimited jobs on our Starter plan
+          </div>
+          <div class="pj-item">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+            AI-ranked candidate matching
+          </div>
+          <div class="pj-item">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+            Integrated interview scheduling
+          </div>
+          <div class="pj-item">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+            Free 14-day trial — no credit card needed
+          </div>
+        </div>
+        <button class="btn-primary btn-full btn-lg" onclick="handlePostJobClick()">Get Started as Recruiter</button>
+        <p class="auth-switch" style="margin-top:12px;">Already a recruiter? <a href="#" onclick="openLoginModal()">Sign in →</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== CAREER TIP MODAL ========== -->
+  <div class="modal-overlay" id="tipModal" role="dialog" aria-modal="true" aria-labelledby="tipModalTitle">
+    <div class="modal-container">
+      <button class="modal-close" onclick="closeModal('tipModal')" aria-label="Close">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+      <div id="tipModalBody"><!-- Populated by JS --></div>
+    </div>
+  </div>
+
+  <!-- ========== APPLY SUCCESS TOAST ========== -->
+  <div class="toast" id="applyToast">
+    <div class="toast-icon">🎉</div>
+    <div class="toast-text">
+      <strong>Application Submitted!</strong>
+      <span>Your application has been sent successfully.</span>
+    </div>
+    <button class="toast-close" onclick="closeToast()">×</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
